@@ -1,2 +1,2 @@
-# monetizatuconocimiento.github.io
-Monetiza tu Conocimiento · Método GROW: landing, heramientas y recursos públicos
+# monetizatuconocimiento
+Monetiza tu Conocimiento · Método GROW: herramientas landing y recursos públicos
