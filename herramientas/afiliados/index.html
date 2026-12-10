@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas para afiliados · Monetiza tu Conocimiento</title><meta name="description" content="Herramientas del programa Monetiza tu Conocimiento">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a;--bg2:#121214;--card:#18181c;--card2:#1f1f24;--line:#2b2226;
+  --txt:#f4f6fa;--mute:#9aa3b2;--red:#e50914;--red2:#ff6b73;--wine:#8a0712;
+  --gold:#e6c27a;--goldg:linear-gradient(135deg,#f3dfa8 0%,#d4a95a 45%,#9a732f 100%);
+  --ok:#3ccf8e;--warn:#ff7b7b;--r:12px;--sh:0 10px 30px rgba(0,0,0,.45);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(900px 600px at 100% -10%,rgba(138,7,18,.35),transparent 60%),var(--bg);background-attachment:fixed;color:var(--txt);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(8,8,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 20px}
+header .logo{font-weight:900;letter-spacing:.04em;font-size:18px;white-space:nowrap}
+header .logo .a{color:var(--red)} header .logo .b{color:var(--txt)}
+header .logo small{display:block;font-weight:600;color:var(--mute);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:2px}
+header .sp{flex:1}
+#menuBtn{display:none;background:var(--card);border:1px solid var(--line);color:#fff;border-radius:8px;padding:6px 10px}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+nav{width:270px;flex:none;background:rgba(18,18,20,.92);border-right:1px solid var(--line);padding:16px 10px;overflow:auto}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#c9ced8;text-decoration:none;cursor:pointer;font-size:14px;font-weight:500}
+nav a:hover{background:var(--card)}
+nav a.on{background:linear-gradient(90deg,rgba(229,9,20,.22),rgba(229,9,20,.04));color:#fff;box-shadow:inset 3px 0 0 var(--red)}
+nav a .n{width:26px;height:26px;border-radius:7px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--txt);flex:none}
+nav a.on .n{background:var(--red);border-color:var(--red);color:#fff}
+nav a.off{color:#5f6572;cursor:default}
+nav a.off:hover{background:none}
+nav .bar{height:4px;border-radius:3px;background:var(--line);margin-left:auto;width:38px;overflow:hidden;flex:none}
+nav .bar i{display:block;height:100%;background:var(--red)}
+nav h6{margin:16px 10px 6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);font-weight:800}
+main{flex:1;padding:28px;max-width:1100px;width:100%}
+h1{font-size:30px;margin:0 0 6px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:19px;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 22px}
+.kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red2);font-weight:800;margin-bottom:6px;display:block}
+.kick:before{content:"";display:inline-block;width:18px;height:2px;background:var(--red);vertical-align:middle;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kp{margin-bottom:16px}
+label{display:block;font-size:11px;color:var(--mute);margin-bottom:5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{width:100%;border:1px solid #33333a;border-radius:8px;padding:10px 12px;background:var(--card2);color:var(--txt)}
+input::placeholder,textarea::placeholder{color:#6b7180}
+select option{background:var(--card2)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:transparent}
+input[type=date]{color-scheme:dark}
+textarea{min-height:72px;resize:vertical}
+.btn{border:0;border-radius:6px;padding:10px 18px;background:var(--red);color:#fff;cursor:pointer;font-weight:700;transition:.15s}
+.btn:hover{background:#ff1f2b}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid #33333a}
+.btn.sec:hover{background:#26262c}
+.btn.acc{background:var(--goldg);color:#1a1206}
+.btn.acc:hover{filter:brightness(1.06)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:700;color:#c9ced8}
+.tab:hover{border-color:#44444c}
+.tab.on{background:#fff;color:#000;border-color:#fff}
+.tab .ck{color:var(--ok);margin-left:4px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.kpi span{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.16em;font-weight:700}
+.kpi.ok{border-color:rgba(60,207,142,.4);background:linear-gradient(180deg,rgba(60,207,142,.10),var(--card))}
+.kpi.ok b{color:var(--ok)}
+.kpi.warn{border-color:rgba(229,9,20,.45);background:linear-gradient(180deg,rgba(229,9,20,.12),var(--card))}
+.kpi.warn b{color:var(--red2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.14em}
+td input,td select{padding:7px 9px}
+.note{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(229,9,20,.15);color:var(--red2)}
+.pill.ok{background:rgba(60,207,142,.15);color:var(--ok)}
+.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.crit label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--txt);text-transform:none;letter-spacing:0;margin:8px 0}
+.crit input{width:18px;height:18px;margin-top:2px;accent-color:var(--red);flex:none}
+pre.prompt{white-space:pre-wrap;background:#0d0d10;border:1px solid var(--line);border-left:3px solid var(--red);color:#e7e9ee;border-radius:10px;padding:16px;font-size:13px;max-height:320px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px}
+.quad div{border-radius:10px;padding:14px;text-align:center;background:var(--card2);border:1px solid var(--line);font-size:12px;color:var(--mute)}
+.quad b{display:block;font-size:22px;color:var(--txt);font-weight:900}
+.quad .hi{background:var(--red);border-color:var(--red);color:#fff}
+.quad .hi b{color:#fff}
+.hito{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);text-transform:none;letter-spacing:0;font-size:14px;color:var(--txt);font-weight:500;margin:0}
+.hito input{width:18px;height:18px;accent-color:var(--gold)}
+.hero-sale{background:radial-gradient(120% 140% at 100% 0%,rgba(138,7,18,.55),transparent 60%),var(--card);border:1px solid rgba(230,194,122,.35)}
+.hero-sale h2{color:var(--gold);letter-spacing:.06em}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;box-shadow:var(--sh)}
+.toast.on{opacity:1}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2b2b31;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+@media (max-width:860px){
+  #menuBtn{display:block}
+  nav{position:fixed;top:60px;bottom:0;left:0;z-index:15;transform:translateX(-105%);transition:transform .2s;box-shadow:var(--sh);background:#121214}
+  nav.open{transform:none}
+  main{padding:18px 14px}
+  h1{font-size:24px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g4.kp{grid-template-columns:1fr 1fr}
+  table.resp thead{display:none}
+  table.resp tr{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--card2)}
+  table.resp td{display:block;border:0;padding:4px 0}
+  table.resp td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+}
+@media print{
+  header,nav,.tabs,.noprint,.btn{display:none!important}
+  main{padding:0;max-width:none}
+  .card{box-shadow:none;break-inside:avoid}
+  body,html{background:#08080a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:26px 18px 60px}
+header a{color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
+header a:hover{color:#fff}
+.hero h1{font-size:30px}
+.task{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:6px}
+.task>div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.task p{margin:4px 0 0}
+.lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 16px;counter-reset:s;flex-wrap:wrap}
+.steps li{counter-increment:s;flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--mute)}
+.steps li:before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--card2);margin-right:8px;font-size:11px}
+.steps li.on{color:#fff;border-color:var(--red)}.steps li.on:before{background:var(--red)}
+h2 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--red);color:#fff;font-size:14px;margin-right:10px}
+.pasos{margin:0 0 14px 0;padding-left:20px;color:#d7dbe3}.pasos li{margin:4px 0}
+.block{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.tw{overflow-x:auto}
+td.ix{color:var(--mute);width:28px}
+.meter{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--mute)}.meter .prog{flex:1}.meter b{color:#fff}
+textarea.final{min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.exp{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.filebtn{display:inline-block;text-transform:none;letter-spacing:0;font-size:15px;margin:0;color:var(--txt)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:10px}.pn a{color:var(--red2);font-weight:700;text-decoration:none}
+.exbar{position:sticky;top:64px;z-index:10;background:linear-gradient(90deg,rgba(230,194,122,.18),rgba(24,24,28,.96));border:1px solid rgba(230,194,122,.45);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.trow{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 8px;border-top:1px solid var(--line);color:var(--txt);text-decoration:none}.trow:hover{background:var(--card2)}
+#printView{display:none}
+main a:not(.btn){color:var(--red2)}
+a.btn{text-decoration:none;display:inline-block}
+@media (max-width:760px){header{padding:10px 12px}header .logo{font-size:14px;white-space:normal}#who{display:none}.task{grid-template-columns:1fr}.hero h1{font-size:24px}.wrap{padding:16px 12px 50px}}
+@media print{
+ body.printing .wrap,body.printing header{display:none!important}
+ body.printing #printView{display:block;color:#111;font-family:Inter,Arial,sans-serif}
+ body.printing,html{background:#fff!important}
+ #printView pre{white-space:pre-wrap;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.5;border:0;color:#111}
+ #printView h1{font-size:22px;color:#111}#printView h2{font-size:15px;color:#8a0712;margin-top:18px}
+}
+</style></head><body>
+<header><div class="logo"><span class="a">MONETIZA</span> <span class="b">TU CONOCIMIENTO</span><small>Herramientas para afiliados</small></div><div class="sp"></div><span id="who" class="note"></span></header>
+<main class="wrap" id="main"></main><div class="toast" id="toast"></div>
+<script>
+const AFMODE=true;
+const MODS=[{"n":"A","t":"Academia de afiliados","fase":null,"tools":[{"id":"A.1","name":"Calculadora de comisiones","clase":"Cómo funciona una comisión de afiliado en Hotmart (sin crear un producto)","crit":4,"kick":"Lección 1","intro":"Cuánto queda de cada venta después de la tarifa de Hotmart y cuántas ventas válidas necesitás."},{"id":"A.2","name":"Ficha comercial del producto","clase":"Explicá el producto en 30 segundos y que te entiendan","crit":4,"kick":"Lección 2","intro":"Todo lo que tenés que saber para explicar el producto sin inventar nada."},{"id":"A.3","name":"Ficha de cliente ideal del afiliado","clase":"Encontrá a las personas que ya necesitan este programa","crit":3,"kick":"Lección 3","intro":"Un segmento, su lenguaje y tus primeros mensajes."},{"id":"A.4","name":"Constructor de perfil del afiliado","clase":"Un perfil que genera confianza aunque empieces de cero","crit":4,"kick":"Lección 4","intro":"Bio, foto, historia y presentación para que en 5 segundos se entienda qué compartís."},{"id":"A.5","name":"Elegí tu canal","clase":"El canal donde están tus compradores (sin estar en todos lados)","crit":3,"kick":"Lección 5","intro":"Puntuá cada canal y quedate con uno principal y uno de apoyo."},{"id":"A.6","name":"Generador de ideas de contenido","clase":"Contenido que atrae compradores, no curiosos","crit":3,"kick":"Lección 6","intro":"Las 30 ideas del kit, adaptadas a tu segmento y ordenadas por etapa."},{"id":"A.7","name":"Planificador de videos","clase":"Videos que venden con tu cara o sin ella, sin pagar herramientas","crit":3,"kick":"Lección 7","intro":"Con tu cara, sin tu cara o mixto: tres videos planificados y el primero grabado."},{"id":"A.8","name":"Constructor de anuncios","clase":"Anuncios y creativos listos para adaptar en minutos","crit":3,"kick":"Lección 8","intro":"Investigá la competencia y armá 3 anuncios que cumplan las políticas."},{"id":"A.9","name":"Guiones de WhatsApp","clase":"Vendé por WhatsApp sin presionar ni perseguir","crit":3,"kick":"Lección 9","intro":"Los 9 guiones del kit, adaptados a tu forma de hablar."},{"id":"A.10","name":"CRM del afiliado","clase":"Tu sistema de ventas en un CRM gratis","crit":3,"kick":"Lección 10","intro":"Tus prospectos, su etapa y tu próximo paso. Todo queda en tu navegador."},{"id":"A.11","name":"Calculadora de rentabilidad publicitaria","clase":"Publicidad paga con números: conocé tu límite antes de invertir","crit":3,"kick":"Lección 11","intro":"Antes de gastar: punto de equilibrio, CPA máximo y beneficio estimado."},{"id":"A.12","name":"Plan de 7 y 30 días","clase":"Tu plan de 7 días para salir a vender (y 30 para sostenerlo)","crit":3,"kick":"Lección 12","intro":"Tu hoja de ruta con fechas reales."}]}];
+const LABELS={"A.1":[["precio","Precio de venta",null],["moneda","Moneda",null],["tarifa_pct","Tarifa de Hotmart (%)",null],["tarifa_fija","Tarifa fija por venta",null],["comision","Comisión del afiliado (% del neto)",null],["reemb","Reembolsos estimados (%)",null],["meta","Tu meta mensual (misma moneda)",null],["enlace","Tu enlace de afiliado (cuando Hotmart lo apruebe)",null],["explica","Cómo funciona una venta de afiliado, en 3 líneas",null]],"A.2":[["paraquien","Para quién es (con tus palabras)",null],["paranoquien","Para quién NO es",null],["problema","Qué problema resuelve",null],["transf","Qué transformación busca facilitar",null],["incluye","Qué incluye (sin agregar nada que no esté en la página oficial)",null],["noincluye","Qué NO incluye (para no prometer de más)",null],["dif","Por qué es distinto de comprar cursos sueltos",null],["p30","Explicación de 30 segundos",null],["p60","Explicación de 1 minuto",null],["conv","Preguntas para abrir una conversación",null]],"A.3":[["segmento","Segmento elegido",null],["donde","Dónde lo encontrás (grupos, cuentas, lugares)",null],["problemas","Problemas",null],["deseos","Deseos y aspiraciones",null],["objeciones","Objeciones",null],["frases","Frases literales que leíste o escuchaste",[["frase","Frase literal"],["fuente","Fuente"]]],["mensajes","Tus 3 mensajes para este segmento",null]],"A.4":[["nombre","Nombre en el perfil (nombre + palabra clave)",null],["usuario","Usuario",null],["nicho","Tu nicho de contenido",null],["bio","Biografía (3 líneas)",null],["foto","Tu foto (cómo es)",null],["historia","Tu historia corta (dónde estabas, qué te frenaba, qué hacés hoy)",null],["present","Presentación personal (mensaje)",null],["dest","Destacados",null]],"A.5":[["canales","Canales",[["canal","Canal"]]],["principal","Canal principal",null],["apoyo","Canal de apoyo",null],["frec","Publicaciones por semana que podés sostener",null]],"A.6":[["ideas","Mis 10 ideas",[["idea","Idea (del kit o propia)"],["etapa","Etapa"],["gancho","Gancho adaptado"],["cta","CTA"],["formato","Formato"]]],["ganchos","Ganchos que me gustaron del banco",null]],"A.7":[["estrategia","Estrategia",null],["videos","Mis 3 videos",[["tema","Tema"],["tipo","Tipo"],["herr","Herramienta gratuita"],["estado","Estado"]]],["escena","Para Flow: descripción de la escena (si usás IA)",null],["link","Enlace del primer video publicado",null]],"A.8":[["invest","Anuncios investigados (Biblioteca de anuncios de Meta)",[["pagina","Página"],["angulo","Ángulo"],["gancho","Gancho"],["formato","Formato"],["dias","Días activo"]]],["anuncios","Mis 3 anuncios",[["angulo","Ángulo"],["creativo","Creativo del kit"],["texto","Texto principal"],["titular","Titular"],["cta","CTA"]]],["revise","Revisé que no prometo ingresos ni uso testimonios inventados",null]],"A.9":[["guiones","Mis guiones adaptados",[["sit","Situación"],["msg","Mi versión"],["practicado","¿Lo practiqué?"]]],["precio","Precio vigente que vas a decir (de la página oficial)",null],["enlace","Tu enlace de afiliado",null]],"A.10":[["prospectos","Prospectos",[["nombre","Nombre"],["canal","Canal"],["origen","Contenido de origen"],["etapa","Etapa"],["proximo","Próximo paso"],["fecha","Fecha (AAAA-MM-DD)"]]],["pub","Publicaciones esta semana",null],["vistas","Vistas esta semana",null],["mensajes","Mensajes recibidos",null],["enlaces","Enlaces enviados",null],["ventas","Ventas válidas (aprobadas en Hotmart)",null],["mejora","Una sola mejora para la semana que viene",null]],"A.11":[["precio","Precio del producto",null],["comision_ef","Comisión efectiva por venta (la que muestra Hotmart)",null],["ppto","Presupuesto diario",null],["dias","Días de prueba",null],["cpc","Costo por clic estimado",null],["conv","% de clics que termina en compra",null],["reemb","% de reembolsos",null],["limite","Monto máximo que puedo perder sin problemas",null]],"A.12":[["inicio","Fecha de inicio",null],["dias","Plan de 7 días",[["dia","Día"],["tarea","Tarea"],["hecho","Hecho"]]],["s12","Semanas 1–2",null],["s3","Semana 3",null],["s4","Semana 4",null],["revision","Cuándo hago mi revisión semanal",null]]};
+/* ===================== DIRECTORIO + TABLERO ===================== */
+const $=s=>document.querySelector(s);
+const num=v=>{const n=parseFloat(String(v??"").replace(/\./g,"").replace(",","."));return isFinite(n)?n:0};
+const gs=n=>"Gs. "+Math.round(n||0).toLocaleString("es-PY");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Este navegador no permite guardar")}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)}
+function download(name,text,type){const b=new Blob([text],{type:(type||"text/plain")+";charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+const HITOS=[["producto","Producto digital creado"],["perfil","Perfil profesional optimizado"],["publicaciones","Primeras 10 publicaciones realizadas"],["landing","Landing page publicada"],["cobro","Medio de cobro probado"],["campana","Campaña activa"]];
+const CANALES=["WhatsApp","Hotmart","Instagram","Facebook","TikTok","Presencial","Otro"];
+const href=id=>"clase-"+id.replace(".","-")+".html";
+function st(id,ncrit){const d=LS.get("mtc.t."+id);if(!d)return 0;const c=(d._crit||[]).filter(Boolean).length;if(c>=ncrit)return 2;return Object.keys(d).some(k=>!k.startsWith("_"))||d._final?1:0}
+function render(){const P=LS.get("mtc.perfil")||{nombre:""},V=LS.get("mtc.ventas")||[],Hh=LS.get("mtc.hitos")||{};
+ const all=MODS.flatMap(m=>m.tools);const done=all.filter(t=>st(t.id,t.crit)===2).length,started=all.filter(t=>st(t.id,t.crit)>=1).length;
+ const next=all.find(t=>st(t.id,t.crit)<2);const pv=V[0];
+ $("#who").textContent=P.nombre||"";
+ $("#main").innerHTML=`
+ <section class="hero card"><span class="kick">Tu tablero</span><h1>${P.nombre?"Hola, "+esc(P.nombre):"Tus herramientas"}</h1><p class="lead">${AFMODE?"Una herramienta por lección de la Academia de afiliados. ":"Método GROW: Gift · Reach · Offer · Win. "}Cada herramienta funciona sola: abrila, completala y exportá tu resultado. Si usás varias en este mismo navegador, comparten tus datos entre sí.</p>
+  <div class="grid g2"><div><label for="nombre">Tu nombre (aparece en tus resultados)</label><input id="nombre" value="${esc(P.nombre)}" placeholder="Ej. Laura Benítez"></div>
+  <div><label>Avance</label><div class="prog" style="height:10px;margin:12px 0 6px"><i style="width:${all.length?done/all.length*100:0}%"></i></div><p class="note" style="margin:0">${done} completadas · ${started} empezadas · ${all.length} herramientas</p></div></div>
+  ${next?`<p style="margin:14px 0 0"><a class="btn" href="${href(next.id)}">${started?"Seguir":"Empezar"}: clase ${next.id} · ${esc(next.name)} →</a></p>`:""}</section>
+${AFMODE?"":`<section class="card hero-sale"><span class="kick">El hito del programa</span><h2>${pv?"🏆 PRIMERA VENTA CONSEGUIDA":"Tu primera venta"}</h2>
+  ${pv?`<p style="font-size:17px"><b>${esc(pv.producto)}</b> · ${gs(pv.precio)} · ${esc(pv.fecha)} · por ${esc(pv.canal)} · cliente: ${esc(pv.cliente||"—")}</p><p class="note">Aprendizaje: ${esc(pv.aprendizaje||"—")}</p>`:`<p class="note">Cuando vendas por primera vez, registrala acá. Solo cuentan ventas reales cobradas.</p>`}
+  <div class="grid g3" style="margin-top:10px"><div><label for="v_producto">Producto</label><input id="v_producto"></div><div><label for="v_precio">Precio (Gs.)</label><input id="v_precio" inputmode="decimal"></div><div><label for="v_fecha">Fecha</label><input id="v_fecha" type="date"></div>
+  <div><label for="v_canal">Canal</label><select id="v_canal"><option value="">Elegir…</option>${CANALES.map(c=>`<option>${c}</option>`).join("")}</select></div><div><label for="v_cliente">Tipo de cliente</label><input id="v_cliente" placeholder="Ej. emprendedora que factura hace 6 meses"></div><div><label for="v_aprendizaje">Qué aprendiste</label><input id="v_aprendizaje"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn acc" data-act="venta">Registrar venta</button><span class="note" id="vmsg"></span></div>
+  ${V.length?`<div class="block"><h3>Ventas registradas (${V.length}) · total ${gs(V.reduce((a,v)=>a+num(v.precio),0))}</h3><table class="resp"><thead><tr><th>Fecha</th><th>Producto</th><th>Precio</th><th>Canal</th><th>Cliente</th><th></th></tr></thead><tbody>${V.map((v,i)=>`<tr><td data-l="Fecha">${esc(v.fecha)}</td><td data-l="Producto">${esc(v.producto)}</td><td data-l="Precio">${gs(v.precio)}</td><td data-l="Canal">${esc(v.canal)}</td><td data-l="Cliente">${esc(v.cliente||"")}</td><td><button class="btn sec sm" data-quitar="${i}">Quitar</button></td></tr>`).join("")}</tbody></table></div>`:""}</section>
+ <section class="card"><h2>Hitos</h2><div class="grid g3">${HITOS.map(([k,l])=>`<label class="hito"><input type="checkbox" data-hito="${k}" ${Hh[k]?"checked":""}> ${l}</label>`).join("")}</div></section>
+ ${MODS.map(m=>`<section class="card"><span class="kick">${AFMODE?"Academia de afiliados":(m.fase?"Fase "+m.fase[0]+" · "+m.fase[1]+" · ":"")+"Módulo "+m.n}</span><h2>${esc(m.t)}</h2>${m.tools.map(t=>{const s=st(t.id,t.crit);return `<a class="trow" href="${href(t.id)}"><span class="pill ${s===2?"ok":""}">${AFMODE?"L"+t.id.slice(2):t.id}</span><span><b>${esc(t.name)}</b><br><span class="note">${esc(t.intro)}</span></span><span class="note">${s===2?"Completada ✓":s===1?"Empezada":"Sin empezar"}</span></a>`}).join("")}</section>`).join("")}
+ <section class="card"><h2>Tus copias</h2><p class="note">Tus datos viven en este navegador. Guardá una copia de todo para no perderla o para seguir en otro dispositivo.</p>
+  <div class="exp"><button class="btn" data-act="negocio">⬇ Descargar "Mi negocio" (.txt)</button><button class="btn sec" data-act="todo">💾 Guardar copia de todo (.json)</button><label class="btn sec filebtn">📂 Abrir copia de todo (.json)<input type="file" id="impall" accept=".json,application/json" hidden></label></div></section>`;}
+function negocio(){const P=LS.get("mtc.perfil")||{};let out=`MI NEGOCIO · ${P.nombre||""}\nMonetiza tu Conocimiento · ${new Date().toLocaleDateString("es-PY")}\n`;
+ MODS.forEach(m=>{let mm="";m.tools.forEach(t=>{const d=LS.get("mtc.t."+t.id);if(!d)return;let body=d._final&&d._final.trim()?d._final.trim():(LABELS[t.id]||[]).map(([k,l,cols])=>{const v=d[k];if(v==null||v==="")return "";if(Array.isArray(v)){const r=v.filter(x=>Object.values(x).some(y=>String(y||"").trim()&&String(y)!=="0"));return r.length?l+":\n"+r.map(x=>"- "+(cols||[]).map(([ck,cl])=>x[ck]?cl+": "+x[ck]:"").filter(Boolean).join(" · ")).join("\n"):""}return l+": "+v}).filter(Boolean).join("\n");if(body)mm+=`\n— Clase ${t.id} · ${t.name}\n${body}\n`});if(mm)out+=`\n\n======== MÓDULO ${m.n} · ${m.t.toUpperCase()} ========\n${mm}`});
+ const V=LS.get("mtc.ventas")||[];if(V.length)out+=`\n\n======== VENTAS ========\n`+V.map(v=>`- ${v.fecha} · ${v.producto} · ${gs(v.precio)} · ${v.canal} · ${v.cliente||""} · ${v.aprendizaje||""}`).join("\n");return out}
+document.addEventListener("input",e=>{if(e.target.id==="nombre"){LS.set("mtc.perfil",{nombre:e.target.value});$("#who").textContent=e.target.value}});
+document.addEventListener("change",e=>{const el=e.target;if(el.dataset.hito){const h=LS.get("mtc.hitos")||{};h[el.dataset.hito]=el.checked;LS.set("mtc.hitos",h)}
+ if(el.id==="impall"&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.datos)throw 0;const bk={};LS.keys().filter(k=>k.startsWith("mtc.")).forEach(k=>bk[k]=LS.get(k));LS.set("mtc.bk.todo",bk);Object.entries(j.datos).forEach(([k,v])=>{if(k.startsWith("mtc.")&&!k.startsWith("mtc.bk."))LS.set(k,v)});render();toast("Copia abierta")}catch(x){toast("No se pudo leer el archivo")}el.value=""};r.readAsText(el.files[0])}});
+document.addEventListener("click",e=>{const q=e.target.closest("[data-quitar]");if(q){if(!q.dataset.ok){q.dataset.ok=1;q.textContent="¿Seguro?";return}const V=LS.get("mtc.ventas")||[];V.splice(+q.dataset.quitar,1);LS.set("mtc.ventas",V);render();return}
+ const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+ if(a==="venta"){const g=k=>$("#v_"+k).value.trim();const v={producto:g("producto"),precio:g("precio"),fecha:g("fecha"),canal:g("canal"),cliente:g("cliente"),aprendizaje:g("aprendizaje")};if(!v.producto||!num(v.precio)||!v.fecha||!v.canal){$("#vmsg").textContent="Completá producto, precio, fecha y canal.";return}const V=LS.get("mtc.ventas")||[];V.push(v);V.sort((x,y)=>String(x.fecha).localeCompare(String(y.fecha)));LS.set("mtc.ventas",V);render();toast(V.length===1?"🏆 ¡Primera venta conseguida!":"Venta registrada")}
+ else if(a==="todo"){const d={};LS.keys().filter(k=>k.startsWith("mtc.")&&!k.startsWith("mtc.bk.")).forEach(k=>d[k]=LS.get(k));download("Copia_Monetiza_tu_Conocimiento.json",JSON.stringify({programa:"Monetiza tu Conocimiento",fecha:new Date().toISOString(),datos:d},null,1),"application/json")}
+ else if(a==="negocio")download("Mi_negocio.txt",negocio())});
+addEventListener("storage",render);
+render();
+
+</script></body></html>
