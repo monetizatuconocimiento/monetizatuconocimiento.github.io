@@ -118,6 +118,7 @@ pre.prompt{white-space:pre-wrap;background:#0d0d10;border:1px solid var(--line);
 .wrap{max-width:980px;margin:0 auto;padding:26px 18px 60px}
 header a{color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
 header a:hover{color:#fff}
+header select.moneda{background:#111;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;max-width:190px}
 .hero h1{font-size:30px}
 .task{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:6px}
 .task>div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -151,7 +152,7 @@ a.btn{text-decoration:none;display:inline-block}
  #printView h1{font-size:22px;color:#111}#printView h2{font-size:15px;color:#8a0712;margin-top:18px}
 }
 </style></head><body>
-<header><div class="logo"><span class="a">MONETIZA</span> <span class="b">TU CONOCIMIENTO</span><small>Herramientas para afiliados</small></div><div class="sp"></div><span id="who" class="note"></span></header>
+<header><div class="logo"><span class="a">MONETIZA</span> <span class="b">TU CONOCIMIENTO</span><small>Herramientas para afiliados</small></div><div class="sp"></div><span id="who" class="note"></span><select id="moneda" class="moneda" title="Moneda de tu país" aria-label="Moneda de tu país"></select></header>
 <main class="wrap" id="main"></main><div class="toast" id="toast"></div>
 <script>
 const AFMODE=true;
@@ -160,7 +161,13 @@ const LABELS={"A.1":[["precio","Precio de venta",null],["moneda","Moneda",null],
 /* ===================== DIRECTORIO + TABLERO ===================== */
 const $=s=>document.querySelector(s);
 const num=v=>{const n=parseFloat(String(v??"").replace(/\./g,"").replace(",","."));return isFinite(n)?n:0};
-const gs=n=>"Gs. "+Math.round(n||0).toLocaleString("es-PY");
+const MONEDAS=[["PYG","Paraguay","Gs.",0],["ARS","Argentina","$",0],["UYU","Uruguay","$U",0],["BOB","Bolivia","Bs.",2],["BRL","Brasil","R$",2],["CLP","Chile","$",0],["COP","Colombia","$",0],["PEN","Perú","S/",2],["MXN","México","$",2],["USD","Dólar (EE. UU. y otros)","US$",2],["EUR","España","€",2],["GTQ","Guatemala","Q",2],["CRC","Costa Rica","₡",0],["DOP","República Dominicana","RD$",2],["HNL","Honduras","L",2],["NIO","Nicaragua","C$",2],["VES","Venezuela","Bs.",2]];
+const curCode=()=>{try{return JSON.parse(localStorage.getItem("mtc.moneda"))||"PYG"}catch(e){return "PYG"}};
+const curM=()=>MONEDAS.find(x=>x[0]===curCode())||MONEDAS[0];
+const curSym=()=>curM()[2];
+const gs=n=>{const m=curM(),d=m[3],v=n||0;return m[2]+" "+(d?(Math.round(v*100)/100).toLocaleString("es-PY",{minimumFractionDigits:0,maximumFractionDigits:2}):Math.round(v).toLocaleString("es-PY"))};
+const fixMon=o=>JSON.parse(JSON.stringify(o).replace(/\(Gs\.\)/g,"("+curSym()+")"));
+function monSelect(){const el=document.getElementById("moneda");if(!el)return;el.innerHTML=MONEDAS.map(m=>`<option value="${m[0]}" ${m[0]===curCode()?"selected":""}>${m[2]} · ${m[1]}</option>`).join("");el.onchange=()=>{try{localStorage.setItem("mtc.moneda",JSON.stringify(el.value))}catch(e){}location.reload()}}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={get(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Este navegador no permite guardar")}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)}
@@ -180,10 +187,10 @@ function render(){const P=LS.get("mtc.perfil")||{nombre:""},V=LS.get("mtc.ventas
   ${next?`<p style="margin:14px 0 0"><a class="btn" href="${href(next.id)}">${started?"Seguir":"Empezar"}: clase ${next.id} · ${esc(next.name)} →</a></p>`:""}</section>
 ${AFMODE?"":`<section class="card hero-sale"><span class="kick">El hito del programa</span><h2>${pv?"🏆 PRIMERA VENTA CONSEGUIDA":"Tu primera venta"}</h2>
   ${pv?`<p style="font-size:17px"><b>${esc(pv.producto)}</b> · ${gs(pv.precio)} · ${esc(pv.fecha)} · por ${esc(pv.canal)} · cliente: ${esc(pv.cliente||"—")}</p><p class="note">Aprendizaje: ${esc(pv.aprendizaje||"—")}</p>`:`<p class="note">Cuando vendas por primera vez, registrala acá. Solo cuentan ventas reales cobradas.</p>`}
-  <div class="grid g3" style="margin-top:10px"><div><label for="v_producto">Producto</label><input id="v_producto"></div><div><label for="v_precio">Precio (Gs.)</label><input id="v_precio" inputmode="decimal"></div><div><label for="v_fecha">Fecha</label><input id="v_fecha" type="date"></div>
+  <div class="grid g3" style="margin-top:10px"><div><label for="v_producto">Producto</label><input id="v_producto"></div><div><label for="v_precio">Precio (${curSym()})</label><input id="v_precio" inputmode="decimal"></div><div><label for="v_fecha">Fecha</label><input id="v_fecha" type="date"></div>
   <div><label for="v_canal">Canal</label><select id="v_canal"><option value="">Elegir…</option>${CANALES.map(c=>`<option>${c}</option>`).join("")}</select></div><div><label for="v_cliente">Tipo de cliente</label><input id="v_cliente" placeholder="Ej. emprendedora que factura hace 6 meses"></div><div><label for="v_aprendizaje">Qué aprendiste</label><input id="v_aprendizaje"></div></div>
   <div class="row" style="margin-top:10px"><button class="btn acc" data-act="venta">Registrar venta</button><span class="note" id="vmsg"></span></div>
-  ${V.length?`<div class="block"><h3>Ventas registradas (${V.length}) · total ${gs(V.reduce((a,v)=>a+num(v.precio),0))}</h3><table class="resp"><thead><tr><th>Fecha</th><th>Producto</th><th>Precio</th><th>Canal</th><th>Cliente</th><th></th></tr></thead><tbody>${V.map((v,i)=>`<tr><td data-l="Fecha">${esc(v.fecha)}</td><td data-l="Producto">${esc(v.producto)}</td><td data-l="Precio">${gs(v.precio)}</td><td data-l="Canal">${esc(v.canal)}</td><td data-l="Cliente">${esc(v.cliente||"")}</td><td><button class="btn sec sm" data-quitar="${i}">Quitar</button></td></tr>`).join("")}</tbody></table></div>`:""}</section>
+  ${V.length?`<div class="block"><h3>Ventas registradas (${V.length}) · total ${gs(V.reduce((a,v)=>a+num(v.precio),0))}</h3><table class="resp"><thead><tr><th>Fecha</th><th>Producto</th><th>Precio</th><th>Canal</th><th>Cliente</th><th></th></tr></thead><tbody>${V.map((v,i)=>`<tr><td data-l="Fecha">${esc(v.fecha)}</td><td data-l="Producto">${esc(v.producto)}</td><td data-l="Precio">${gs(v.precio)}</td><td data-l="Canal">${esc(v.canal)}</td><td data-l="Cliente">${esc(v.cliente||"")}</td><td><button class="btn sec sm" data-quitar="${i}">Quitar</button></td></tr>`).join("")}</tbody></table></div>`:""}</section>`}
  <section class="card"><h2>Hitos</h2><div class="grid g3">${HITOS.map(([k,l])=>`<label class="hito"><input type="checkbox" data-hito="${k}" ${Hh[k]?"checked":""}> ${l}</label>`).join("")}</div></section>
  ${MODS.map(m=>`<section class="card"><span class="kick">${AFMODE?"Academia de afiliados":(m.fase?"Fase "+m.fase[0]+" · "+m.fase[1]+" · ":"")+"Módulo "+m.n}</span><h2>${esc(m.t)}</h2>${m.tools.map(t=>{const s=st(t.id,t.crit);return `<a class="trow" href="${href(t.id)}"><span class="pill ${s===2?"ok":""}">${AFMODE?"L"+t.id.slice(2):t.id}</span><span><b>${esc(t.name)}</b><br><span class="note">${esc(t.intro)}</span></span><span class="note">${s===2?"Completada ✓":s===1?"Empezada":"Sin empezar"}</span></a>`}).join("")}</section>`).join("")}
  <section class="card"><h2>Tus copias</h2><p class="note">Tus datos viven en este navegador. Guardá una copia de todo para no perderla o para seguir en otro dispositivo.</p>
@@ -200,6 +207,6 @@ document.addEventListener("click",e=>{const q=e.target.closest("[data-quitar]");
  else if(a==="todo"){const d={};LS.keys().filter(k=>k.startsWith("mtc.")&&!k.startsWith("mtc.bk.")).forEach(k=>d[k]=LS.get(k));download("Copia_Monetiza_tu_Conocimiento.json",JSON.stringify({programa:"Monetiza tu Conocimiento",fecha:new Date().toISOString(),datos:d},null,1),"application/json")}
  else if(a==="negocio")download("Mi_negocio.txt",negocio())});
 addEventListener("storage",render);
-render();
+render();monSelect();
 
 </script></body></html>

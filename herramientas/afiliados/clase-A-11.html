@@ -118,6 +118,7 @@ pre.prompt{white-space:pre-wrap;background:#0d0d10;border:1px solid var(--line);
 .wrap{max-width:980px;margin:0 auto;padding:26px 18px 60px}
 header a{color:var(--mute);text-decoration:none;font-size:13px;font-weight:700}
 header a:hover{color:#fff}
+header select.moneda{background:#111;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;max-width:190px}
 .hero h1{font-size:30px}
 .task{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:6px}
 .task>div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -151,7 +152,7 @@ a.btn{text-decoration:none;display:inline-block}
  #printView h1{font-size:22px;color:#111}#printView h2{font-size:15px;color:#8a0712;margin-top:18px}
 }
 </style></head><body>
-<header><div class="logo"><span class="a">MONETIZA</span> <span class="b">TU CONOCIMIENTO</span><small>Academia de afiliados · Lección 11</small></div><div class="sp"></div><span id="who" class="note"></span><a href="index.html">☰ Todas</a></header>
+<header><div class="logo"><span class="a">MONETIZA</span> <span class="b">TU CONOCIMIENTO</span><small>Academia de afiliados · Lección 11</small></div><div class="sp"></div><span id="who" class="note"></span><select id="moneda" class="moneda" title="Moneda de tu país" aria-label="Moneda de tu país"></select></header>
 <main class="wrap" id="main"></main><div id="printView"></div><div class="toast" id="toast"></div>
 <script>
 const TOOL={"id":"A.11","kick":"Academia de afiliados · Lección 11","n":"A","name":"Calculadora de rentabilidad publicitaria","clase":"Publicidad paga con números: conocé tu límite antes de invertir","modulo":"Academia de afiliados","intro":"Antes de gastar: punto de equilibrio, CPA máximo y beneficio estimado.","ejercicio":"Cargá en la calculadora el precio, tu comisión efectiva, un presupuesto de prueba, ventas estimadas y reembolsos. Mirá tu punto de equilibrio antes de gastar.","entregable":"Simulación con punto de equilibrio y regla de pausa definida.","pasos":["Escribí tu comisión efectiva (de tu panel de Hotmart o de la Calculadora de comisiones).","Poné un presupuesto que puedas perder.","Estimá CPC y conversión (o dejá los de referencia).","Mirá el punto de equilibrio y la regla de pausa."],"fields":[["precio","Precio del producto","n","79"],["comision_ef","Comisión efectiva por venta (la que muestra Hotmart)","n"],["ppto","Presupuesto diario","n","5"],["dias","Días de prueba","n","7"],["cpc","Costo por clic estimado","n","0.30"],["conv","% de clics que termina en compra","n","1"],["reemb","% de reembolsos","n","5"],["limite","Monto máximo que puedo perder sin problemas","n"]],"calc":"rentab","crit":["Conozco CPM, CPC, CTR y CPA","Calculé mi CPA máximo","Definí un presupuesto que puedo perder sin problemas"],"prompt":"Actuá como trafficker de Meta Ads prudente.\nProducto: {{A.11.precio|precio}} · Comisión efectiva: {{A.11.comision_ef|comisión}} · Presupuesto: {{A.11.ppto|5}} por día durante {{A.11.dias|7}} días · CPC estimado: {{A.11.cpc|0,30}} · Conversión: {{A.11.conv|1}} % · Reembolsos: {{A.11.reemb|5}} %\nTarea: explicá CPM, CPC, CTR y CPA con mis números, calculá mi punto de equilibrio y escribí reglas claras de cuándo pausar y cuándo mejorar. Recordame que los resultados no están garantizados."};
@@ -164,7 +165,13 @@ const GANCHOS={};
    y, si existen, lee los datos de otras herramientas del mismo sitio para completar prompts y cálculos. */
 const $=s=>document.querySelector(s);
 const num=v=>{const n=parseFloat(String(v??"").replace(/\./g,"").replace(",","."));return isFinite(n)?n:0};
-const gs=n=>"Gs. "+Math.round(n||0).toLocaleString("es-PY");
+const MONEDAS=[["PYG","Paraguay","Gs.",0],["ARS","Argentina","$",0],["UYU","Uruguay","$U",0],["BOB","Bolivia","Bs.",2],["BRL","Brasil","R$",2],["CLP","Chile","$",0],["COP","Colombia","$",0],["PEN","Perú","S/",2],["MXN","México","$",2],["USD","Dólar (EE. UU. y otros)","US$",2],["EUR","España","€",2],["GTQ","Guatemala","Q",2],["CRC","Costa Rica","₡",0],["DOP","República Dominicana","RD$",2],["HNL","Honduras","L",2],["NIO","Nicaragua","C$",2],["VES","Venezuela","Bs.",2]];
+const curCode=()=>{try{return JSON.parse(localStorage.getItem("mtc.moneda"))||"PYG"}catch(e){return "PYG"}};
+const curM=()=>MONEDAS.find(x=>x[0]===curCode())||MONEDAS[0];
+const curSym=()=>curM()[2];
+const gs=n=>{const m=curM(),d=m[3],v=n||0;return m[2]+" "+(d?(Math.round(v*100)/100).toLocaleString("es-PY",{minimumFractionDigits:0,maximumFractionDigits:2}):Math.round(v).toLocaleString("es-PY"))};
+const fixMon=o=>JSON.parse(JSON.stringify(o).replace(/\(Gs\.\)/g,"("+curSym()+")"));
+function monSelect(){const el=document.getElementById("moneda");if(!el)return;el.innerHTML=MONEDAS.map(m=>`<option value="${m[0]}" ${m[0]===curCode()?"selected":""}>${m[2]} · ${m[1]}</option>`).join("");el.onchange=()=>{try{localStorage.setItem("mtc.moneda",JSON.stringify(el.value))}catch(e){}location.reload()}}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tid=id=>id.replace(".","_");
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
@@ -177,6 +184,7 @@ function copy(t,msg){const ok=()=>toast(msg||"Copiado");(navigator.clipboard?nav
 function download(name,text,type){const b=new Blob([text],{type:(type||"text/plain")+";charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 
 /* ---------- estado ---------- */
+TOOL.fields=fixMon(TOOL.fields);for(const k in SPECS_LITE)SPECS_LITE[k]=fixMon(SPECS_LITE[k]);
 const C=TOOL, ID=C.id, KEY="mtc.t."+ID;
 let EXMODE=false, D=LS.get(KEY)||{}, S={};
 function buildS(){S={t:{},perfil:EXMODE?{nombre:"Laura (ejemplo)"}:(LS.get("mtc.perfil")||{nombre:""}),ventas:EXMODE?[{producto:"Masterclass IVA sin miedo",precio:"150000",fecha:"2027-02-16",canal:"WhatsApp",cliente:"Emprendedora que factura hace 6 meses",aprendizaje:"La objeción fue el precio; la resolvió la garantía"}]:(LS.get("mtc.ventas")||[])};
@@ -289,6 +297,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act],[data
  else if(a==="undo"){const bk=LS.get("mtc.bk."+ID);if(bk){D=bk;flush();render();toast("Recuperado")}}
 });
 addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+monSelect();
 
 const CALC={};
 /* ===================== CÁLCULOS Y GENERADORES ===================== */
@@ -371,11 +380,11 @@ Object.assign(PREFILL,{
 CALC.libertad=(c,t)=>{const ing=totIng(),gas=totGas(),exc=ing-gas,act=totAct();const cov=gas?Math.round(act/gas*100):0;
  const top=CATS.map(([k,l])=>[l,num(t[k])]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
  return kpis([["Ingresos del mes",gs(ing)],["Número de libertad",gas?gs(gas):"—"],["Excedente",gas?gs(exc):"—",gas?(exc>=0?"ok":"warn"):""],["Cubierto por activos",gas?cov+"%":"—",cov>=100?"ok":""]])+
- card("Qué significan tus números",`<p class="note"><b>Número de libertad</b>: lo que necesitás por mes para vivir (tu gasto total). <b>Excedente</b>: lo que te queda después de gastar. <b>Cubierto por activos</b>: qué parte de tu vida pagan ingresos que no dependen de tu tiempo.</p>${gas?`<p>Con un producto de Gs. 100.000 necesitás <b>${Math.ceil(gas/100000)} ventas por mes</b> para cubrir tu número de libertad.</p>`:""}${top.length?`<p class="note">Gastos más grandes: ${top.map(x=>esc(x[0])+" "+gs(x[1])).join(" · ")}. Elegí dos para revisar.</p>`:""}`)};
+ card("Qué significan tus números",`<p class="note"><b>Número de libertad</b>: lo que necesitás por mes para vivir (tu gasto total). <b>Excedente</b>: lo que te queda después de gastar. <b>Cubierto por activos</b>: qué parte de tu vida pagan ingresos que no dependen de tu tiempo.</p>${gas?(num(t.precio)?`<p>Con un producto de ${gs(num(t.precio))} necesitás <b>${Math.ceil(gas/num(t.precio))} ventas por mes</b> para cubrir tu número de libertad.</p>`:`<p class="note">Escribí el precio de tu producto (el que vos elijas) para ver cuántas ventas por mes necesitás.</p>`):""}${/Variable/i.test(t.tipo_ing||"")?(num(t.ing_bajo)?`<p>Tu ingreso es variable: en tu peor mes te ${num(t.ing_bajo)-gas>=0?"sobran":"faltan"} <b>${gs(Math.abs(num(t.ing_bajo)-gas))}</b>. Planificá con ese mes, no con el mejor.</p>`:`<p class="note">Como tu ingreso es variable, escribí lo que ganaste en tu peor mes reciente para planificar con ese número.</p>`):""}${top.length?`<p class="note">Gastos más grandes: ${top.map(x=>esc(x[0])+" "+gs(x[1])).join(" · ")}. Elegí dos para revisar.</p>`:""}`)};
 CALC.cuadrante=(c,t)=>{const F=Rw("1.2","fuentes");const tot=F.reduce((a,r)=>a+num(r.monto),0);const by={E:0,A:0,D:0,I:0};F.forEach(r=>{const q=(r.cuad||"")[0];if(by[q]!=null)by[q]+=num(r.monto)});const obj=(t.objetivo||"")[0];
  const dias=t.fecha?Math.ceil((new Date(t.fecha+"T12:00:00")-new Date())/864e5):null;
  return card("Tu mapa de cuadrantes",`<div class="quad">${[["E","Empleado"],["D","Dueño"],["A","Autoempleado"],["I","Inversionista"]].map(([k,l])=>`<div class="${obj===k?"hi":""}"><b>${tot?Math.round(by[k]/tot*100):0}%</b>${l}${obj===k?" · objetivo":""}</div>`).join("")}</div><p class="note" style="margin-top:10px">Izquierda (E, A): cobrás por tu tiempo. Derecha (D, I): ganás aunque no estés. ${by.E+by.A>=tot*.8&&tot?"Hoy casi todo tu ingreso depende de tu tiempo: tu primer activo digital es el paso hacia la derecha.":""}</p>${t.movimiento?`<p>Primer movimiento: <b>${esc(t.movimiento)}</b>${dias!=null?` · ${dias>=0?"faltan "+dias+" días":"la fecha ya pasó: poné una nueva"}`:""}</p>`:""}`)};
-CALC.embudo=(c,t)=>{const meta=num(t.meta)||libertad(),p=num(t.precio)||100000,co=(num(t.contacto)||1)/100,ci=(num(t.cierre)||20)/100;if(!meta)return card("Tu embudo",`<p class="note">Escribí tu meta mensual (o completá la clase 1.1 para usar tu número de libertad).</p>`);
+CALC.embudo=(c,t)=>{const meta=num(t.meta)||libertad(),p=num(t.precio)||num(d11().precio),co=(num(t.contacto)||1)/100,ci=(num(t.cierre)||20)/100;if(!p)return card("Tu embudo",`<p class="note">Escribí el precio de tu producto (el que vos elijas) o completalo en la clase 1.1.</p>`);if(!meta)return card("Tu embudo",`<p class="note">Escribí tu meta mensual (o completá la clase 1.1 para usar tu número de libertad).</p>`);
  const v=Math.ceil(meta/p),cv=Math.ceil(v/ci),al=Math.ceil(cv/co);const r=x=>Math.ceil(x);
  return kpis([["Ventas por mes",v],["Conversaciones por mes",cv],["Personas alcanzadas por mes",al.toLocaleString("es-PY")],["Meta",gs(meta)]])+
  card("Por semana y por día",`<table><thead><tr><th></th><th>Mes</th><th>Semana</th><th>Día</th></tr></thead><tbody><tr><td>Ventas</td><td>${v}</td><td>${r(v/4.3)}</td><td>${(v/30).toFixed(1)}</td></tr><tr><td>Conversaciones</td><td>${cv}</td><td>${r(cv/4.3)}</td><td>${r(cv/30)}</td></tr><tr><td>Alcance</td><td>${al.toLocaleString("es-PY")}</td><td>${r(al/4.3).toLocaleString("es-PY")}</td><td>${r(al/30).toLocaleString("es-PY")}</td></tr></tbody></table><p class="note">${num(t.meta)?"":"Usamos tu número de libertad como meta. "}Con ${r(cv/4.3)} conversaciones por semana no necesitás millones de seguidores. Si subís tu cierre de ${Math.round(ci*100)}% a ${Math.round(ci*100)+10}%, necesitás ${Math.ceil(v/(ci+.1))} conversaciones en lugar de ${cv}.</p>`)};
